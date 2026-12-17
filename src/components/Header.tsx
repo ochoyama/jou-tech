@@ -24,15 +24,20 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-black/75 backdrop-blur-xl border-b border-emerald-500/20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Brand Logo (Left) */}
+    <header className="fixed top-0 inset-x-0 z-40 bg-black/80 backdrop-blur-xl border-b border-emerald-500/20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
+        {/* Redesigned Brand Logo (Top Left) */}
         <a
           href="#home"
-          className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-sm"
-          style={{ fontFamily: 'var(--font-display)' }}
+          aria-label="JOU Technologies International Ltd. Home"
+          className="inline-flex items-center rounded-lg overflow-hidden border border-emerald-500/25 bg-black shadow-[0_0_18px_rgba(16,185,129,0.18)] hover:border-emerald-400/50 transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
         >
-          <span className="text-emerald-400">JOU</span> Technologies Ltd
+          <img
+            src="/src/assets/images/jou_logo_emerald_1797541245786.jpg"
+            alt="JOU Technologies International Ltd."
+            referrerPolicy="no-referrer"
+            className="h-12 sm:h-[52px] w-auto object-contain block"
+          />
         </a>
 
         {/* Navigation Links (Center): Home, About, Services */}

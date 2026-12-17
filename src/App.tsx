@@ -30,7 +30,7 @@ export default function App() {
         onSignOut={() => setUserEmail(null)}
       />
 
-      <main className="pt-16">
+      <main className="pt-[72px]">
         {/* 1. Hero Section */}
         <section className="border-b border-emerald-500/20">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-28">
