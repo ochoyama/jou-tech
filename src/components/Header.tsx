@@ -11,8 +11,8 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
 ];
 
 export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
@@ -24,48 +24,44 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/80">
+    <header className="fixed top-0 inset-x-0 z-40 bg-black/75 backdrop-blur-xl border-b border-emerald-500/20">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Uploaded Company Logo */}
+        {/* Brand Logo (Left) */}
         <a
           href="#home"
-          aria-label="J.O.U Technologies International Ltd. Home"
-          className="inline-flex items-center bg-white rounded-lg px-2 py-1 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+          className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-sm"
+          style={{ fontFamily: 'var(--font-display)' }}
         >
-          <img
-            src="/assets/aistudio/Gemini_Generated_Image_282fy1282fy1282f_a6c3773e.jpg"
-            alt="J.O.U Technologies International Ltd."
-            className="h-9 w-auto object-contain"
-          />
+          <span className="text-emerald-400">JOU</span> Technologies Ltd
         </a>
 
-        {/* Nav links: Home, Services, About */}
+        {/* Navigation Links (Center): Home, About, Services */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300"
+          className="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-100/80"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-white underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 rounded-sm"
+              className="hover:text-white underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-sm"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Auth Actions: Login & Sign Up */}
+        {/* Action Buttons (Right): Login & Sign Up */}
         <div className="flex items-center gap-3 shrink-0">
           {userEmail ? (
             <div className="hidden sm:flex items-center gap-4">
-              <span className="text-xs font-medium text-slate-300 max-w-[180px] truncate">
+              <span className="text-xs font-medium text-emerald-200 max-w-[180px] truncate">
                 {userEmail}
               </span>
               <button
                 type="button"
                 onClick={onSignOut}
-                className="px-4 py-2 text-sm font-medium text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2 text-sm font-medium text-white bg-[#022C22]/80 hover:bg-[#022C22] border border-emerald-500/35 rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Sign Out
               </button>
@@ -75,14 +71,14 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => handleAuthAction('login')}
-                className="px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-lg"
+                className="px-4 py-2 text-sm font-medium text-emerald-100 hover:text-white border border-transparent hover:border-emerald-500/30 rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
               >
                 Login
               </button>
               <button
                 type="button"
                 onClick={() => handleAuthAction('signup')}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                className="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-[#022C22] to-emerald-800 hover:from-emerald-900 hover:to-emerald-700 border border-emerald-500/45 shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_24px_rgba(16,185,129,0.35)] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
               >
                 Sign Up
               </button>
@@ -94,7 +90,7 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-emerald-100 hover:text-white hover:bg-[#022C22]/60 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -102,21 +98,21 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-[#090D16] px-6 py-4 space-y-3">
+        <div className="md:hidden border-t border-emerald-500/20 bg-black/95 backdrop-blur-xl px-6 py-4 space-y-3">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap"
+                className="py-2.5 text-sm font-medium text-emerald-100/80 hover:text-white whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="pt-3 border-t border-slate-800 flex items-center gap-3">
+          <div className="pt-3 border-t border-emerald-500/20 flex items-center gap-3">
             {userEmail ? (
               <button
                 type="button"
@@ -124,7 +120,7 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
                   setMobileOpen(false);
                   onSignOut();
                 }}
-                className="w-full py-2.5 px-4 text-sm font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                className="w-full py-2.5 px-4 text-sm font-medium text-white bg-[#022C22] border border-emerald-500/40 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
               >
                 Sign Out ({userEmail})
               </button>
@@ -133,14 +129,14 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
                 <button
                   type="button"
                   onClick={() => handleAuthAction('login')}
-                  className="flex-1 py-2.5 px-4 text-sm font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-sm font-medium text-emerald-100 bg-black border border-emerald-500/30 hover:bg-[#022C22]/50 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
                 >
                   Login
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAuthAction('signup')}
-                  className="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-gradient-to-r from-[#022C22] to-emerald-800 border border-emerald-500/45 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
                 >
                   Sign Up
                 </button>

@@ -1,91 +1,90 @@
+export interface AboutPillar {
+  number: string;
+  title: string;
+  description: string;
+}
+
 export interface CoreService {
   id: string;
   number: string;
   title: string;
   summary: string;
-  highlights: string[];
+  capabilities: string[];
+  outcome: string;
 }
+
+export const ABOUT_PILLARS: AboutPillar[] = [
+  {
+    number: '01',
+    title: 'Company Vision',
+    description:
+      'We build resilient digital foundations that help ambitious organizations modernize legacy workflows and scale into global markets.',
+  },
+  {
+    number: '02',
+    title: 'Technical Agility',
+    description:
+      'Lean engineering squads adapt quickly to evolving product requirements using clean architecture, automated testing, and modular cloud tooling.',
+  },
+  {
+    number: '03',
+    title: 'Reliable Service Delivery',
+    description:
+      'Every milestone is backed by transparent communication, production-grade security practices, and predictable on-time execution.',
+  },
+];
 
 export const CORE_SERVICES: CoreService[] = [
   {
-    id: 'software-development',
+    id: 'custom-software',
     number: '01',
-    title: 'Software Development',
+    title: 'Custom Software Engineering',
     summary:
-      'Custom web, mobile, and enterprise software built with clean architecture, strong type safety, and reliable performance.',
-    highlights: [
-      'Full-stack web and mobile applications',
-      'REST and GraphQL API engineering',
-      'Automated testing and release pipelines',
+      'Bespoke backend platforms, internal operational tools, and high-throughput APIs engineered for long-term maintainability.',
+    capabilities: [
+      'Domain-driven system architecture and clean TypeScript/Go services',
+      'Event-driven integrations and real-time data processing',
+      'Automated test suites and continuous delivery pipelines',
     ],
+    outcome: 'Built for maintainability, security, and long-term codebase ownership.',
   },
   {
-    id: 'cloud-infrastructure',
+    id: 'cloud-devops',
     number: '02',
-    title: 'Cloud & Infrastructure',
+    title: 'Cloud Infrastructure & DevOps',
     summary:
-      'Scalable cloud hosting, architecture migration, and infrastructure automation engineered for high availability.',
-    highlights: [
-      'AWS, GCP, and Azure cloud deployment',
-      'Container orchestration and CI/CD',
-      'Uptime monitoring and cost optimization',
+      'Fault-tolerant multi-region cloud environments, declarative infrastructure-as-code, and automated deployment governance.',
+    capabilities: [
+      'AWS, GCP, and Kubernetes orchestration with Terraform',
+      'Zero-downtime CI/CD pipelines and automated rollbacks',
+      'Observability, cost optimization, and SLA uptime engineering',
     ],
+    outcome: 'Engineered for high availability and predictable infrastructure spend.',
   },
   {
-    id: 'cybersecurity',
+    id: 'web-mobile',
     number: '03',
-    title: 'Cybersecurity',
+    title: 'Web & Mobile Applications',
     summary:
-      'Practical security controls, vulnerability assessments, and identity governance to protect systems and client data.',
-    highlights: [
-      'Application and network security audits',
-      'Encryption, SSO, and access control',
-      'Compliance readiness and threat monitoring',
+      'Fast, accessible web platforms and cross-platform mobile applications designed for seamless user experiences across every screen.',
+    capabilities: [
+      'Responsive React, Next.js, and native-grade mobile interfaces',
+      'Accessible WCAG AA design systems and dark-mode polish',
+      'Offline-resilient state sync and sub-second page responsiveness',
     ],
+    outcome: 'Crafted for clarity, speed, and consistent cross-device usability.',
   },
   {
     id: 'it-consulting',
     number: '04',
-    title: 'IT Consulting & Strategy',
+    title: 'IT Strategy & Enterprise Consulting',
     summary:
-      'Clear technical roadmaps, system architecture reviews, and technology advisory aligned with business growth.',
-    highlights: [
-      'Technology stack and vendor evaluation',
-      'Legacy system modernization planning',
-      'Technical due diligence and scaling plans',
+      'Executive technology roadmaps, architecture audits, and modernization guidance tailored to measurable business outcomes.',
+    capabilities: [
+      'System bottleneck audits and legacy migration blueprints',
+      'Security posture reviews and compliance readiness planning',
+      'Vendor selection, team scaling, and technical due diligence',
     ],
-  },
-  {
-    id: 'ui-ux-design',
-    number: '05',
-    title: 'UI/UX & Product Design',
-    summary:
-      'Intuitive user interfaces, accessible design systems, and interactive prototypes crafted for everyday usability.',
-    highlights: [
-      'Wireframing and interactive prototypes',
-      'Accessible WCAG-compliant design systems',
-      'User research and usability refinement',
-    ],
-  },
-];
-
-export const ABOUT_PRINCIPLES = [
-  {
-    number: '01',
-    title: 'Engineering Rigor',
-    detail:
-      'We write maintainable, well-tested software systems designed to scale cleanly as your organization grows.',
-  },
-  {
-    number: '02',
-    title: 'Security by Default',
-    detail:
-      'Data protection, access control, and reliable infrastructure practices are built into every project from day one.',
-  },
-  {
-    number: '03',
-    title: 'Transparent Delivery',
-    detail:
-      'Clear milestones, direct communication with senior engineers, and predictable outcomes without unnecessary complexity.',
+    outcome: 'Clear technical direction before committing engineering capital.',
   },
 ];
