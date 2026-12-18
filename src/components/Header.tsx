@@ -1,22 +1,39 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 export type AuthMode = 'login' | 'signup';
+export type PageView = 'home' | 'about' | 'contact';
 
 interface HeaderProps {
+  activeView: PageView;
   userEmail: string | null;
+  onNavigateView: (view: PageView, sectionId?: string) => void;
   onOpenAuth: (mode: AuthMode) => void;
   onSignOut: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
+const NAV_ITEMS: { label: string; view: PageView; sectionId?: string }[] = [
+  { label: 'Home', view: 'home', sectionId: 'home' },
+  { label: 'About', view: 'about' },
+  { label: 'Services', view: 'home', sectionId: 'services' },
+  { label: 'Testimonials', view: 'home', sectionId: 'testimonials' },
+  { label: 'Contact', view: 'contact' },
 ];
 
-export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
+export function Header({
+  activeView,
+  userEmail,
+  onNavigateView,
+  onOpenAuth,
+  onSignOut,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (view: PageView, sectionId?: string) => {
+    setMobileOpen(false);
+    onNavigateView(view, sectionId);
+  };
 
   const handleAuthAction = (mode: AuthMode) => {
     setMobileOpen(false);
@@ -26,34 +43,42 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-black/80 backdrop-blur-xl border-b border-emerald-500/20">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
-        {/* Redesigned Brand Logo (Top Left) */}
-        <a
-          href="#home"
+        {/* Brand Logo (Top Left) with Spinning Universe Globe */}
+        <button
+          type="button"
+          onClick={() => handleNavClick('home', 'home')}
           aria-label="JOU Technologies International Ltd. Home"
-          className="inline-flex items-center rounded-lg overflow-hidden border border-emerald-500/25 bg-black shadow-[0_0_18px_rgba(16,185,129,0.18)] hover:border-emerald-400/50 transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+          className="inline-flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-lg"
         >
-          <img
-            src="/src/assets/images/jou_logo_emerald_1797541245786.jpg"
-            alt="JOU Technologies International Ltd."
-            referrerPolicy="no-referrer"
-            className="h-12 sm:h-[52px] w-auto object-contain block"
-          />
-        </a>
+          <BrandLogo />
+        </button>
 
-        {/* Navigation Links (Center): Home, About, Services */}
+        {/* Navigation Links (Center) */}
         <nav
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-100/80"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-white underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isCurrent =
+              (item.view === 'about' && activeView === 'about') ||
+              (item.view === 'contact' && activeView === 'contact') ||
+              (item.label === 'Home' && activeView === 'home');
+
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleNavClick(item.view, item.sectionId)}
+                className={`underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 rounded-sm ${
+                  isCurrent
+                    ? 'text-emerald-300'
+                    : 'text-emerald-100/80 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Action Buttons (Right): Login & Sign Up */}
@@ -105,15 +130,15 @@ export function Header({ userEmail, onOpenAuth, onSignOut }: HeaderProps) {
       {mobileOpen && (
         <div className="md:hidden border-t border-emerald-500/20 bg-black/95 backdrop-blur-xl px-6 py-4 space-y-3">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-sm font-medium text-emerald-100/80 hover:text-white whitespace-nowrap"
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleNavClick(item.view, item.sectionId)}
+                className="py-2.5 text-left text-sm font-medium text-emerald-100/80 hover:text-white whitespace-nowrap cursor-pointer"
               >
-                {link.label}
-              </a>
+                {item.label}
+              </button>
             ))}
           </nav>
 

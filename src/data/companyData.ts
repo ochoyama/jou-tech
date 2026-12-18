@@ -13,6 +13,16 @@ export interface CoreService {
   outcome: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  serviceArea: string;
+  quote: string;
+  author: string;
+  role: string;
+  organization: string;
+  impactMetric: string;
+}
+
 export const ABOUT_PILLARS: AboutPillar[] = [
   {
     number: '01',
@@ -75,8 +85,21 @@ export const CORE_SERVICES: CoreService[] = [
     outcome: 'Crafted for clarity, speed, and consistent cross-device usability.',
   },
   {
-    id: 'it-consulting',
+    id: 'ai-services',
     number: '04',
+    title: 'AI Services & Intelligent Systems',
+    summary:
+      'Production AI assistants, retrieval-augmented knowledge search, and automated document and workflow intelligence tailored to enterprise data.',
+    capabilities: [
+      'Custom LLM integrations and tool-connected enterprise agents',
+      'Grounded knowledge search with vector indexing and citation trails',
+      'Model evaluation suites, guardrails, and latency optimization',
+    ],
+    outcome: 'Designed for verifiable accuracy, data privacy, and real workflow ROI.',
+  },
+  {
+    id: 'it-consulting',
+    number: '05',
     title: 'IT Strategy & Enterprise Consulting',
     summary:
       'Executive technology roadmaps, architecture audits, and modernization guidance tailored to measurable business outcomes.',
@@ -86,5 +109,38 @@ export const CORE_SERVICES: CoreService[] = [
       'Vendor selection, team scaling, and technical due diligence',
     ],
     outcome: 'Clear technical direction before committing engineering capital.',
+  },
+];
+
+export const CLIENT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'payledger',
+    serviceArea: 'Cloud Infrastructure & DevOps',
+    quote:
+      'Before partnering with JOU Technologies Ltd, end-of-day settlement runs routinely delayed merchant payouts by 40 minutes. After their multi-region cloud migration, clearing finishes in under 4 minutes and our monthly compute spend fell by 58%.',
+    author: 'Chidi Nwosu',
+    role: 'VP of Platform Engineering',
+    organization: 'PayLedger Clearing Services',
+    impactMetric: '-58% Cloud Spend in 90 Days',
+  },
+  {
+    id: 'meridian',
+    serviceArea: 'Web & Mobile Applications',
+    quote:
+      'Our logistics coordinators used to juggle four disconnected legacy portals just to clear one shipment. JOU Technologies consolidated our dispatch workflow into a single fast web application, cutting booking errors by 88% in two months.',
+    author: 'Hannah Lindqvist',
+    role: 'Director of Digital Operations',
+    organization: 'Meridian Freight Corridor',
+    impactMetric: '-88% Dispatch Booking Errors',
+  },
+  {
+    id: 'northbridge',
+    serviceArea: 'Custom Software Engineering',
+    quote:
+      'We needed an auditable API gateway and automated compliance reporting ahead of enterprise procurement. Their engineering team shipped clean, well-tested production code on schedule and trained our internal developers during handover.',
+    author: 'David Okonkwo',
+    role: 'Chief Technology Officer',
+    organization: 'Northbridge Financial Systems',
+    impactMetric: '3.2x Faster Release Cadence',
   },
 ];

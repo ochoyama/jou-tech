@@ -6,6 +6,25 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+@keyframes jou-globe-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jou-globe-spin {
+  animation: jou-globe-rotate 10s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.group:hover .jou-globe-spin {
+  animation-duration: 3.5s;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
